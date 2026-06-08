@@ -1,0 +1,682 @@
+:root {
+  --bg: #000000;
+  --surface: #0d0d0d;
+  --surface-alt: #141414;
+  --surface-soft: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --text: #ffffff;
+  --muted: #c9c9c9;
+  --muted-soft: #9a9a9a;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 22px 70px rgba(0, 0, 0, 0.48);
+  --radius: 28px;
+  --radius-sm: 18px;
+  --max-width: 1180px;
+  --transition: 220ms ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 22%),
+    linear-gradient(180deg, #050505 0%, #000000 55%, #080808 100%);
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.container {
+  width: min(calc(100% - 2rem), var(--max-width));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.eyebrow {
+  color: var(--muted-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  margin-bottom: 2rem;
+  max-width: 42rem;
+}
+
+.section-heading h2,
+.hero h1,
+.about-copy h2,
+.contact-copy h2,
+.hero-note h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  letter-spacing: 0.06rem;
+  line-height: 0.95;
+}
+
+.section-heading h2,
+.about-copy h2,
+.contact-copy h2,
+.hero-note h2 {
+  margin-bottom: 1rem;
+}
+
+.section-heading p,
+.about-copy p,
+.hero-text,
+.service-card p,
+.testimonial-card p,
+.contact-list span,
+.contact-list a,
+.hero-note p {
+  color: var(--muted);
+}
+
+.site-header {
+  left: 0;
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 20;
+}
+
+.site-header::after {
+  backdrop-filter: blur(18px);
+  background: rgba(0, 0, 0, 0.55);
+  border-bottom: 1px solid transparent;
+  content: "";
+  inset: 0;
+  position: absolute;
+  transition: border-color var(--transition), background var(--transition);
+  z-index: -1;
+}
+
+.site-header.is-scrolled::after {
+  background: rgba(0, 0, 0, 0.82);
+  border-color: var(--line);
+}
+
+.navbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  width: min(calc(100% - 2rem), var(--max-width));
+}
+
+.brand {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.9rem;
+}
+
+.brand-mark {
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  display: inline-flex;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.4rem;
+  height: 3rem;
+  justify-content: center;
+  letter-spacing: 0.05rem;
+  width: 3rem;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.brand-copy strong,
+.nav-links a,
+.button,
+.service-card h3,
+.testimonial-card strong,
+.contact-list strong,
+.hero-highlights strong {
+  font-weight: 700;
+}
+
+.brand-copy small {
+  color: var(--muted-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.14rem;
+  text-transform: uppercase;
+}
+
+.nav-panel {
+  align-items: center;
+  display: flex;
+  gap: 1.4rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.4rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-links a::after {
+  background: var(--text);
+  bottom: -0.4rem;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+  width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--text);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.button {
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 10rem;
+  padding: 0.9rem 1.4rem;
+  transition:
+    transform var(--transition),
+    background var(--transition),
+    color var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.button:hover,
+.button:focus-visible {
+  box-shadow: 0 16px 36px rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  background: #dcdcdc;
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--text);
+}
+
+.button-secondary:hover,
+.button-secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-toggle {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: none;
+  gap: 0.35rem;
+  padding: 0.35rem;
+}
+
+.menu-toggle span {
+  background: var(--text);
+  border-radius: 999px;
+  display: block;
+  height: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+  width: 1.6rem;
+}
+
+.hero {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.58) 40%, rgba(0, 0, 0, 0.82) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5)),
+    url("./assets/hero-barber.jpg") center/cover no-repeat;
+  min-height: 100vh;
+  padding: 8.5rem 0 4rem;
+  position: relative;
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 28%),
+    radial-gradient(circle at 75% 18%, rgba(255, 255, 255, 0.1), transparent 24%);
+  inset: 0;
+  position: absolute;
+}
+
+.hero-content {
+  align-items: end;
+  display: grid;
+  gap: 1.5rem;
+  min-height: calc(100vh - 12.5rem);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.28));
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  max-width: 46rem;
+  padding: 2.2rem;
+}
+
+.hero h1 {
+  max-width: 10ch;
+}
+
+.hero-text {
+  font-size: 1.08rem;
+  margin: 1.2rem 0 2rem;
+  max-width: 32rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-highlights {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem;
+  max-width: 44rem;
+}
+
+.hero-highlights div {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+}
+
+.hero-highlights strong {
+  display: block;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.05rem;
+}
+
+.hero-highlights span {
+  color: var(--muted);
+  display: block;
+  font-size: 0.9rem;
+}
+
+.service-card,
+.testimonial-card,
+.about-panel,
+.contact-form {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.services-grid,
+.testimonials-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.service-card {
+  padding: 1.5rem;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.service-card:hover,
+.service-card:focus-within,
+.testimonial-card:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+}
+
+.service-icon {
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  display: inline-flex;
+  height: 3.5rem;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  width: 3.5rem;
+}
+
+.service-icon svg {
+  fill: none;
+  height: 1.4rem;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+  width: 1.4rem;
+}
+
+.service-card h3 {
+  margin-bottom: 0.65rem;
+}
+
+.section-gallery {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+}
+
+.gallery-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gallery-item {
+  border-radius: var(--radius-sm);
+  min-height: 15rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery-item img {
+  filter: grayscale(100%);
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 600ms ease,
+    filter 400ms ease,
+    opacity 300ms ease;
+}
+
+.gallery-item::after {
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.45));
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.gallery-item:hover img {
+  filter: grayscale(8%);
+  opacity: 0.92;
+  transform: scale(1.06);
+}
+
+.gallery-item.tall {
+  grid-row: span 2;
+}
+
+.gallery-item.wide {
+  grid-column: span 2;
+}
+
+.about-panel {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.about-stats {
+  display: grid;
+  gap: 1rem;
+}
+
+.about-stats div {
+  border-left: 2px solid var(--line-strong);
+  padding-left: 1rem;
+}
+
+.about-stats strong {
+  display: block;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 0.04rem;
+}
+
+.about-stats span {
+  color: var(--muted);
+}
+
+.testimonials-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.testimonial-card {
+  padding: 1.5rem;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.testimonial-card p {
+  margin-bottom: 1rem;
+}
+
+.section-contact {
+  padding-bottom: 6rem;
+}
+
+.contact-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.contact-list {
+  display: grid;
+  gap: 1.1rem;
+  list-style: none;
+  margin-top: 1.5rem;
+}
+
+.contact-list li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem;
+}
+
+.contact-form label {
+  color: var(--muted);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+  outline: 0;
+  padding: 0.95rem 1rem;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--line-strong);
+}
+
+.contact-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.6rem 0 2.2rem;
+}
+
+.footer-content {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+@media (min-width: 700px) {
+  .about-panel,
+  .contact-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-content {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .nav-panel {
+    background: rgba(6, 6, 6, 0.98);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    flex-direction: column;
+    left: 1rem;
+    opacity: 0;
+    padding: 1.2rem;
+    pointer-events: none;
+    position: absolute;
+    right: 1rem;
+    top: calc(100% + 0.8rem);
+    transform: translateY(-8px);
+    transition:
+      opacity var(--transition),
+      transform var(--transition);
+  }
+
+  .nav-panel.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-links {
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-cta {
+    width: 100%;
+  }
+
+  .hero-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 1.6rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .hero {
+    padding-top: 7.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.6rem, 19vw, 5.4rem);
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item.tall,
+  .gallery-item.wide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
