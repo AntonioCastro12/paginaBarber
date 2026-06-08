@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Black & Blade Barber Shop: barberia premium con cortes clasicos y modernos para el hombre actual."
+    />
+    <title>Black &amp; Blade Barber Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar">
+        <a class="brand" href="#inicio" aria-label="Black and Blade Barber Shop">
+          <span class="brand-mark">B&amp;B</span>
+          <span class="brand-copy">
+            <strong>Black &amp; Blade</strong>
+            <small>Barber Shop</small>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          aria-label="Abrir menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-panel" id="site-menu">
+          <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+          <a class="button button-primary nav-cta" href="#contacto">Reservar cita</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+          <div class="hero-copy">
+            <p class="eyebrow">Barberia premium en cada detalle</p>
+            <h1>Estilo que define tu personalidad</h1>
+            <p class="hero-text">
+              Cortes clasicos y modernos para el hombre actual, con una experiencia
+              precisa, elegante y atemporal.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contacto">Agenda tu cita</a>
+              <a class="button button-secondary" href="#servicios">Ver servicios</a>
+            </div>
+            <div class="hero-highlights">
+              <div>
+                <strong>+500</strong>
+                <span>Clientes satisfechos</span>
+              </div>
+              <div>
+                <strong>45 min</strong>
+                <span>Experiencia premium por cita</span>
+              </div>
+              <div>
+                <strong>8+</strong>
+                <span>Anos de estilo masculino</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section section-services container" id="servicios">
+        <div class="section-heading">
+          <p class="eyebrow">Servicios</p>
+          <h2>Cuidado impecable, presencia inolvidable</h2>
+          <p>
+            Disenamos cada servicio para equilibrar tecnica, confort y una estetica
+            masculina contemporanea.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 4 4 7l4 4m9-7 3 3-4 4M8 16l8-8m-2 10 5 2-2-5" />
+              </svg>
+            </div>
+            <h3>Corte de cabello</h3>
+            <p>
+              Precision, asesoria de estilo y acabados limpios adaptados a tu imagen.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 4c3 0 6 2.2 6 5.2 0 4.6-6 10.8-6 10.8S6 13.8 6 9.2C6 6.2 9 4 12 4Zm0 3.2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                />
+              </svg>
+            </div>
+            <h3>Afeitado clasico</h3>
+            <p>
+              Toalla caliente, espuma tradicional y rasurado al detalle para una
+              sensacion premium.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M4 9c2.5 0 3.8 2 5.4 2s2.7-2 4.3-2S16.5 11 20 11M5 13c1.7 0 2.9 1.8 4.5 1.8S12 13 13.6 13 16.3 14.8 20 14.8M8 18c1.2 0 2 .8 3 .8s1.8-.8 3-.8"
+                />
+              </svg>
+            </div>
+            <h3>Arreglo de barba</h3>
+            <p>
+              Definicion de lineas, equilibrio facial y cuidado profesional para una
+              barba impecable.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3 9.5 8 4 9l4 3.8L7 18l5-2.8 5 2.8-1-5.2L20 9l-5.5-1L12 3Z" />
+              </svg>
+            </div>
+            <h3>Paquetes premium</h3>
+            <p>
+              Combina corte, barba y ritual de cuidado completo en una sola
+              experiencia exclusiva.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-gallery" id="galeria">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Galeria</p>
+            <h2>Ambiente, detalle y maestria</h2>
+          </div>
+
+          <div class="gallery-grid">
+            <article class="gallery-item tall">
+              <img
+                src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80"
+                alt="Barbero realizando un corte elegante"
+              />
+            </article>
+            <article class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80"
+                alt="Silla y herramientas de barberia premium"
+              />
+            </article>
+            <article class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80"
+                alt="Detalle de herramientas de barberia"
+              />
+            </article>
+            <article class="gallery-item wide">
+              <img
+                src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1200&q=80"
+                alt="Cliente con corte moderno en una barberia de lujo"
+              />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-about container" id="nosotros">
+        <div class="about-panel">
+          <div class="about-copy">
+            <p class="eyebrow">Sobre nosotros</p>
+            <h2>Tradicion depurada por una vision moderna</h2>
+            <p>
+              En Black &amp; Blade Barber Shop honramos la esencia de la barberia
+              clasica y la reinterpretamos con tecnica actual, diagnostico de imagen
+              y una atencion serena al detalle.
+            </p>
+            <p>
+              Nuestra filosofia une ritual, confianza y estilo para que cada visita
+              proyecte seguridad, presencia y autenticidad.
+            </p>
+          </div>
+
+          <div class="about-stats">
+            <div>
+              <strong>8+</strong>
+              <span>Anos refinando estilo masculino</span>
+            </div>
+            <div>
+              <strong>1:1</strong>
+              <span>Asesoria personalizada en cada servicio</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Compromiso con precision, higiene y experiencia</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-testimonials container">
+        <div class="section-heading">
+          <p class="eyebrow">Testimonios</p>
+          <h2>Clientes que vuelven por la experiencia</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p>
+              "El nivel de detalle es impecable. Desde el ambiente hasta el corte,
+              todo transmite elegancia."
+            </p>
+            <strong>Daniel R.</strong>
+          </article>
+          <article class="testimonial-card">
+            <p>
+              "Mi barba nunca habia tenido tanta definicion. Se siente como un
+              servicio premium de verdad."
+            </p>
+            <strong>Marco T.</strong>
+          </article>
+          <article class="testimonial-card">
+            <p>
+              "Volvi por la calidad y me quede por la experiencia. Profesional,
+              puntual y con mucho estilo."
+            </p>
+            <strong>Hector G.</strong>
+          </article>
+          <article class="testimonial-card">
+            <p>
+              "Perfecto si buscas una barberia sobria, moderna y con una atencion
+              realmente personalizada."
+            </p>
+            <strong>Javier M.</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-contact" id="contacto">
+        <div class="container contact-layout">
+          <div class="contact-copy">
+            <p class="eyebrow">Contacto</p>
+            <h2>Reserva tu proxima experiencia premium</h2>
+            <ul class="contact-list">
+              <li>
+                <strong>Direccion</strong>
+                <span>Av. Reforma 245, Col. Juarez, Ciudad de Mexico</span>
+              </li>
+              <li>
+                <strong>Telefono</strong>
+                <a href="tel:+525512345678">+52 55 1234 5678</a>
+              </li>
+              <li>
+                <strong>Horarios</strong>
+                <span>Lun - Sab: 10:00 a.m. - 8:00 p.m.</span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form">
+            <label>
+              Nombre
+              <input type="text" name="name" placeholder="Tu nombre" />
+            </label>
+            <label>
+              Correo
+              <input type="email" name="email" placeholder="Tu correo" />
+            </label>
+            <label>
+              Mensaje
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="Cuentanos que servicio buscas"
+              ></textarea>
+            </label>
+            <button class="button button-primary" type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>&copy; 2026 Black &amp; Blade Barber Shop. Todos los derechos reservados.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
